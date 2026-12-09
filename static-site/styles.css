@@ -1,0 +1,256 @@
+/* ============================================================
+   Лабораторна робота №3 — зовнішній файл стилів
+   Основна частина правил лежить саме тут.
+   ============================================================ */
+
+/* ---------- Змінні (токени дизайну) ---------- */
+:root {
+  --bg: #eef2ff;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 10px 25px -12px rgb(37 99 235 / 0.25);
+}
+
+/* ---------- Box model: явне керування ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding/border входять у width */
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* ---------- Селектор тегу ---------- */
+h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--brand-dark);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+/* псевдоклас :hover */
+a:hover {
+  color: var(--brand-dark);
+  text-decoration: underline;
+}
+
+/* псевдоклас :focus-visible (доступність) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 980px;
+  margin: 0 auto 24px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero__photo img {
+  display: block;
+  border-radius: 20px;
+  border: 3px solid var(--brand);
+}
+
+.tagline {
+  margin: 4px 0;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.location {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* Селектор класу */
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+/* Селектор атрибута */
+a[href^="mailto:"] {
+  font-weight: 600;
+}
+
+/* ---------- Макет на CSS Grid ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ---------- Картки ---------- */
+.card {
+  margin: 0;
+  padding: 22px;           /* padding */
+  background: var(--surface); /* border + box-sizing */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px -8px rgb(15 23 42 / 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* псевдоклас :hover для карток */
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 18px 30px -20px rgb(37 99 235 / 0.45);
+}
+
+.card--wide {
+  grid-column: 1 / -1;
+}
+
+.job + .job {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+/* псевдоклас :first-child / :last-child */
+.job:first-of-type .period {
+  color: var(--brand);
+}
+
+.period {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+/* ---------- Теги навичок ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--brand-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* псевдоклас :nth-child */
+.tags li:nth-child(odd) {
+  background: #e0e7ff;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ---------- Футер ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 980px;
+  margin: 24px auto 0;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Медіазапит: вузький екран ---------- */
+@media (max-width: 720px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 18px;
+  }
+
+  .contacts {
+    justify-content: center;
+  }
+
+  .layout {
+    grid-template-columns: 1fr; /* одна колонка замість двох */
+  }
+
+  .card--wide {
+    grid-column: auto;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}

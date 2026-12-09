@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Tailwind v4: темна тема через клас .dark на <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

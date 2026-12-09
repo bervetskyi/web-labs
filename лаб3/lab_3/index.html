@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Резюме Бервецького Андрія Васильовича — frontend-розробника. Лабораторна робота №3.">
+  <title>Бервецький Андрій — CV (CSS)</title>
+  <link rel="icon" type="image/svg+xml" href="avatar.svg">
+
+  <!-- 1) ЗОВНІШНІЙ файл стилів: основна частина правил -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 2) ВНУТРІШНІЙ блок стилів: окреме правило для кнопки «догори» -->
+  <style>
+    #back-to-top {
+      text-decoration: none;
+      font-weight: 700;
+    }
+    #back-to-top:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="hero">
+    <div class="hero__photo">
+      <img src="avatar.svg" alt="Фото Бервецького Андрія" width="160" height="160">
+    </div>
+    <div class="hero__text">
+      <h1>Бервецький Андрій Васильович</h1>
+      <!-- 3) INLINE-стиль: один раз, прямо на елементі -->
+      <p class="tagline" style="letter-spacing: 0.02em;">Frontend-розробник-початківець · НУЛП · КБ-301</p>
+      <p class="location">Львів, Україна</p>
+
+      <ul class="contacts">
+        <li><a href="mailto:bervetskyi@gmail.com">bervetskyi@gmail.com</a></li>
+        <li><a href="https://github.com/bervetskyi" target="_blank" rel="noreferrer">github.com/bervetskyi</a></li>
+        <li><a href="tel:+380671234567">+380 (67) 123-45-67</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="card card--wide" aria-labelledby="about-title">
+      <h2 id="about-title">Про мене</h2>
+      <p>
+        Студент НУЛП за спеціальністю «Кібербезпека та захист інформації».
+        Захоплююся фронтенд-розробкою: створюю адаптивні та доступні інтерфейси
+        на React, приділяю увагу семантичній розмітці й чистоті коду.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="exp-title">
+      <h2 id="exp-title">Досвід та проєкти</h2>
+
+      <article class="job">
+        <h3>Навчальний проєкт — CV на React + Vite</h3>
+        <p class="period"><time datetime="2026">2026</time></p>
+        <ul>
+          <li>Компоненти, JSX, props, хуки useState / useEffect.</li>
+          <li>Tailwind CSS, адаптивна верстка, темна тема.</li>
+          <li>Fetch до REST API, форма з валідацією.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Навчальний проєкт — Node.js + Express</h3>
+        <p class="period"><time datetime="2026">2026</time></p>
+        <ul>
+          <li>Роздача статики та маршрут POST /api/contact.</li>
+          <li>Серверна валідація, збереження у JSON Lines.</li>
+          <li>Доступ із локальної мережі.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Лабораторні роботи з вебпрограмування</h3>
+        <p class="period"><time datetime="2026">2026</time></p>
+        <ul>
+          <li>HTML5, CSS3 (Grid / Flexbox), семантика.</li>
+          <li>JavaScript: localStorage, fetch, події.</li>
+          <li>Git, DevTools, деплой на Vercel.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="edu-title">
+      <h2 id="edu-title">Освіта</h2>
+
+      <article class="job">
+        <h3>Національний університет «Львівська політехніка» (НУЛП)</h3>
+        <p class="period">Бакалавр · КБ ЗІ · група КБ-301 · 4 курс</p>
+        <p><time datetime="2023">2023</time> — <time datetime="2027">2027</time></p>
+        <p>Спеціальність: кібербезпека та захист інформації.</p>
+      </article>
+
+      <article class="job">
+        <h3>Самоосвіта</h3>
+        <p class="period">Онлайн-курси та документація</p>
+        <p>HTML, CSS, JavaScript, React, Node.js, інтернет-безпека.</p>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="skills-title">
+      <h2 id="skills-title">Навички</h2>
+      <ul class="tags">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Vite</li>
+        <li>Tailwind</li>
+        <li>Node.js</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="lang-title">
+      <h2 id="lang-title">Мови</h2>
+      <ul class="plain-list">
+        <li>Українська — вільно</li>
+        <li>Англійська — B2</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Бервецький Андрій Васильович. Лабораторна робота №3.</p>
+    <a id="back-to-top" href="#top">↑ Догори</a>
+  </footer>
+
+</body>
+</html>

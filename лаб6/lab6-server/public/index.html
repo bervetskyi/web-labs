@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лабораторна робота №6 — Node.js + Express: статичний сайт і форма зворотного зв'язку.">
+  <title>Бервецький Андрій — Lab 6 (Node.js)</title>
+  <link rel="icon" type="image/svg+xml" href="avatar.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="avatar.svg" alt="Аватар" width="44" height="44">
+      <div>
+        <strong>Бервецький Андрій</strong>
+        <span>Frontend-розробник · КБ-301</span>
+      </div>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Перемкнути тему">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="badge">Node.js · Express · JSON Lines</p>
+      <h1>Сайт, який роздає власний сервер</h1>
+      <p class="lead">
+        Цю сторінку обслуговує локальний Node.js-сервер на Express (порт 3000).
+        Форма зворотного зв'язку надсилає JSON на <code>POST /api/contact</code>,
+        сервер перевіряє дані й дописує їх у <code>data/feedback.jsonl</code>.
+      </p>
+      <p id="visit-info" class="visit-info"></p>
+      <ul class="tags">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Express</li>
+        <li>node:fs</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Зворотний зв'язок</h2>
+      <p class="hint">
+        Усі поля, крім телефону, обов'язкові. Валідація виконується і на клієнті,
+        і на сервері — сервер є джерелом істини.
+      </p>
+
+      <form id="contact-form" class="form" novalidate>
+        <div class="form-row">
+          <label>
+            Ім'я *
+            <input type="text" name="name" placeholder="Ваше ім'я" required maxlength="80">
+          </label>
+          <label>
+            Email *
+            <input type="email" name="email" placeholder="you@example.com" required maxlength="120">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Телефон (необов'язково)
+            <input type="tel" name="phone" placeholder="+380 (67) 123-45-67" maxlength="30">
+          </label>
+          <label>
+            Тема *
+            <input type="text" name="subject" placeholder="Пропозиція / питання" required maxlength="120">
+          </label>
+        </div>
+
+        <label>
+          Повідомлення *
+          <textarea name="message" rows="5" placeholder="Ваше повідомлення…" required maxlength="2000"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Надіслати</button>
+          <button class="btn btn-ghost" type="reset">Очистити</button>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">Як це працює</h2>
+      <ol class="steps">
+        <li>Браузер робить <code>fetch('/api/contact')</code> з JSON-тілом.</li>
+        <li>Express читає JSON (ліміт 10 КБ) і валідує поля.</li>
+        <li>Сервер сам додає <code>id</code> та <code>createdAt</code>.</li>
+        <li>Запис дописується у <code>data/feedback.jsonl</code>.</li>
+        <li>Клієнт отримує <code>201 Created</code> і показує повідомлення.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Бервецький Андрій Васильович · Лабораторна робота №6</p>
+    <a href="#top">Догори ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

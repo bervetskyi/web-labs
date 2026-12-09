@@ -1,0 +1,4 @@
+node_modules/
+data/feedback.jsonl
+npm-debug.log*
+.env
